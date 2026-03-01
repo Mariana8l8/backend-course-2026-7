@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "Inventory Service Collection",
+    "_postman_id": "12345678-1234-1234-1234-123456789000",
+    "description": "Postman collection for Inventory Lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Test Item",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Test Description",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["register"]
+        }
+      }
+    },
+    {
+      "name": "GET All Inventory",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory"]
+        }
+      }
+    },
+    {
+      "name": "GET Inventory By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Inventory",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inventory_name\": \"Updated Item\",\n  \"description\": \"Updated Description\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "GET Photo",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1/photo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1", "photo"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Photo",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/inventory/1/photo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1", "photo"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Inventory",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "POST Search",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1"
+            },
+            {
+              "key": "has_photo",
+              "value": "true"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["search"]
+        }
+      }
+    },
+    {
+      "name": "GET Register Form",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/RegisterForm.html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["RegisterForm.html"]
+        }
+      }
+    },
+    {
+      "name": "GET Search Form",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/SearchForm.html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["SearchForm.html"]
+        }
+      }
+    }
+  ]
+}
